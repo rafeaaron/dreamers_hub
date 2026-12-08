@@ -1,3 +1,5 @@
+import { supabase } from "@/lib/supabase";
+
 export type Project = {
   slug: string;
   title: string;
@@ -6,30 +8,14 @@ export type Project = {
   href: string;
 };
 
-// Static seed data for the hub. Replace or extend these entries as projects are posted.
-export const projects: Project[] = [
-  {
-    slug: "placeholder-one",
-    title: "Placeholder Project One",
-    description:
-      "A short summary of the design or product, what problem it solves, and where it stands today.",
-    tags: ["Product design", "UI"],
-    href: "#",
-  },
-  {
-    slug: "placeholder-two",
-    title: "Placeholder Project Two",
-    description:
-      "A short summary of the design or product, what problem it solves, and where it stands today.",
-    tags: ["Prototype", "Mobile"],
-    href: "#",
-  },
-  {
-    slug: "placeholder-three",
-    title: "Placeholder Project Three",
-    description:
-      "A short summary of the design or product, what problem it solves, and where it stands today.",
-    tags: ["Web", "Case study"],
-    href: "#",
-  },
-];
+// Table and access rules: supabase/migrations.
+export async function fetchProjects(): Promise<Project[]> {
+  const { data, error } = await supabase
+    .from("projects")
+    .select("slug, title, description, tags, href")
+    .order("sort_order")
+    .order("created_at", { ascending: false });
+
+  if (error) throw error;
+  return data;
+}
