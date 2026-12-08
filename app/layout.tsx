@@ -1,15 +1,27 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const sfPro = localFont({
+  variable: "--font-sf-pro",
+  display: "swap",
+  src: [
+    { path: "./fonts/SF-Pro-Display-Regular.otf", weight: "400", style: "normal" },
+    { path: "./fonts/SF-Pro-Display-Medium.otf", weight: "500", style: "normal" },
+    { path: "./fonts/SF-Pro-Display-Semibold.otf", weight: "600", style: "normal" },
+    { path: "./fonts/SF-Pro-Display-Bold.otf", weight: "700", style: "normal" },
+  ],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const sfMono = localFont({
+  variable: "--font-sf-mono",
+  display: "swap",
+  src: [
+    { path: "./fonts/SFMono-Regular.otf", weight: "400", style: "normal" },
+    { path: "./fonts/SFMono-Medium.otf", weight: "500", style: "normal" },
+    { path: "./fonts/SFMono-Semibold.otf", weight: "600", style: "normal" },
+    { path: "./fonts/SFMono-Bold.otf", weight: "700", style: "normal" },
+  ],
 });
 
 export const metadata: Metadata = {
@@ -21,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${sfPro.variable} ${sfMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
