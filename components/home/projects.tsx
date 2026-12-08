@@ -1,11 +1,35 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { projects } from "@/lib/projects";
+import { fetchProjects, type Project } from "@/lib/projects";
 
 export function Projects() {
+  // null means the request is still in flight.
+  const [projects, setProjects] = useState<Project[] | null>(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    fetchProjects()
+      .then(setProjects)
+      .catch((error) => {
+        console.error("Could not load projects", error);
+        setFailed(true);
+      });
+  }, []);
+
+  const status = failed
+    ? "Projects couldn't be loaded. Please refresh to try again."
+    : projects === null
+      ? "Loading projects…"
+      : projects.length === 0
+        ? "No projects posted yet."
+        : null;
+
   return (
     <section id="projects" aria-labelledby="projects-heading" className="scroll-mt-20 px-4 py-20">
       <div className="mx-auto w-full max-w-6xl">
@@ -19,8 +43,12 @@ export function Projects() {
           </p>
         </div>
 
+        <p role="status" className="text-muted-foreground">
+          {status}
+        </p>
+
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project) => (
+          {projects?.map((project) => (
             <Card key={project.slug} className="transition-shadow hover:shadow-md">
               <CardHeader>
                 <div className="flex flex-wrap gap-2">
