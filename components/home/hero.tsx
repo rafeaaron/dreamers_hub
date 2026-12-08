@@ -22,11 +22,11 @@ export function Hero() {
           ideas into a real environment to see how they hold up in the real world.
         </p>
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-          <Button size="lg" render={<Link href="#projects" />}>
+          <Button size="lg" nativeButton={false} render={<Link href="#projects" />}>
             Browse the hub
             <ArrowRight className="size-4" />
           </Button>
-          <Button size="lg" variant="outline" render={<Link href="#features" />}>
+          <Button size="lg" variant="outline" nativeButton={false} render={<Link href="#features" />}>
             See what you can do
           </Button>
         </div>

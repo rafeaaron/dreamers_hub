@@ -19,7 +19,7 @@ export function SiteHeader() {
 
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
           {navLinks.map((link) => (
-            <Button key={link.href} variant="ghost" size="sm" render={<Link href={link.href} />}>
+            <Button key={link.href} variant="ghost" size="sm" nativeButton={false} render={<Link href={link.href} />}>
               {link.label}
             </Button>
           ))}
@@ -27,7 +27,7 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-1">
           <ThemeToggle />
-          <Button size="sm" className="hidden sm:inline-flex" render={<Link href="/#projects" />}>
+          <Button size="sm" className="hidden sm:inline-flex" nativeButton={false} render={<Link href="/#projects" />}>
             Browse the hub
           </Button>
         </div>
@@ -38,7 +38,7 @@ export function SiteHeader() {
         className="flex items-center justify-center gap-1 overflow-x-auto border-t border-border/60 px-4 py-2 md:hidden"
       >
         {navLinks.map((link) => (
-          <Button key={link.href} variant="ghost" size="sm" render={<Link href={link.href} />}>
+          <Button key={link.href} variant="ghost" size="sm" nativeButton={false} render={<Link href={link.href} />}>
             {link.label}
           </Button>
         ))}

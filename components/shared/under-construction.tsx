@@ -11,7 +11,7 @@ export function UnderConstruction({ code }: { code?: string }) {
       <p className="mt-4 max-w-md text-muted-foreground">
         We are still building this page. Check back soon, or head back to the hub in the meantime.
       </p>
-      <Button className="mt-8" render={<Link href="/" />}>
+      <Button className="mt-8" nativeButton={false} render={<Link href="/" />}>
         Back to the hub
       </Button>
     </main>

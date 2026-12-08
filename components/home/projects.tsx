@@ -34,7 +34,7 @@ export function Projects() {
                 <CardDescription>{project.description}</CardDescription>
               </CardHeader>
               <CardFooter>
-                <Button variant="link" className="px-0" render={<Link href={project.href} />}>
+                <Button variant="link" className="px-0" nativeButton={false} render={<Link href={project.href} />}>
                   View project
                   <ArrowUpRight className="size-4" />
                 </Button>

@@ -1,13 +1,5 @@
-import { Suspense } from "react";
 import Link from "next/link";
-import { connection } from "next/server";
 import { Separator } from "@/components/ui/separator";
-
-// The year is read per request so the build does not prerender a stale value.
-async function CurrentYear() {
-  await connection();
-  return <>{new Date().getFullYear()}</>;
-}
 
 const footerLinks = [
   { label: "Projects", href: "/#projects" },
@@ -15,6 +7,9 @@ const footerLinks = [
   { label: "Portfolio", href: "/portfolio/overview" },
   { label: "Contact", href: "/#contact" },
 ];
+
+// The year is set when the site is built, which is correct for a static export.
+const currentYear = new Date().getFullYear();
 
 export function SiteFooter() {
   return (
@@ -24,11 +19,7 @@ export function SiteFooter() {
         <div className="text-center sm:text-left">
           <p className="font-semibold tracking-tight text-primary">Dreamers Hub</p>
           <p className="mt-1 text-sm text-muted-foreground">
-            &copy;{" "}
-            <Suspense fallback={null}>
-              <CurrentYear />
-            </Suspense>{" "}
-            Rubangakene Stuart. All rights reserved.
+            &copy; {currentYear} Rubangakene Stuart. All rights reserved.
           </p>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-6 gap-y-2">
