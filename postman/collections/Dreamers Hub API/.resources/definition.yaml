@@ -1,0 +1,9 @@
+$kind: collection
+name: Dreamers Hub API
+description: >-
+  Contract for the NestJS service in backend/. GET /health reports that the
+  service is up. GET /projects lists the projects in display order; it answers
+  502 when the database cannot be read.
+variables:
+  - key: baseUrl
+    value: http://localhost:3001

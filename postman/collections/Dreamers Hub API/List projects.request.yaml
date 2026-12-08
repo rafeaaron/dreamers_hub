@@ -1,0 +1,18 @@
+$kind: http-request
+name: List projects
+method: GET
+url: '{{baseUrl}}/projects'
+order: 2000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('returns a list of projects', () => {
+        pm.response.to.have.status(200);
+        const projects = pm.response.json();
+        pm.expect(projects).to.be.an('array');
+        projects.forEach((project) => {
+          pm.expect(project).to.have.all.keys('slug', 'title', 'description', 'tags', 'href');
+          pm.expect(project.tags).to.be.an('array');
+        });
+      });

@@ -2,14 +2,25 @@
 
 A hub for dreamers to post what they've built, showcase designs and product ideas, and test them in a real-world setting. It also doubles as a portfolio for finished projects.
 
-## Stack
+## Layout
+
+```
+frontend/   Next.js app
+backend/    NestJS API (see backend/README.md)
+supabase/   Database migrations
+postman/    API contract and checks
+```
+
+## Frontend stack
 
 - Next.js (App Router) with React and TypeScript
 - Tailwind CSS v4 with shadcn/ui components (Base UI primitives)
 - SF Pro Display and SF Mono, loaded from local font files
 - next-themes for light and dark mode
 
-## Structure
+## Frontend structure
+
+Paths are relative to `frontend/`.
 
 ```
 app/                     Routes (App Router). Root layout, home, 404, and page folders.
@@ -22,7 +33,7 @@ components/
   ui/                    shadcn/ui components
 lib/
   fonts.ts               Font configuration
-  projects.ts            Seed data for projects on the hub
+  projects.ts            Loads projects from the backend API
   utils.ts               Shared helpers (cn)
 styles/
   globals.css            Color tokens (palette, light and dark mode)
@@ -34,7 +45,10 @@ Route convention: pages live at `app/<feature>/<page>/page.tsx`, giving URLs of 
 
 ## Getting Started
 
+Copy `frontend/.env.example` to `frontend/.env.local` and start the [backend](backend/README.md), then:
+
 ```bash
+cd frontend
 pnpm install
 pnpm dev
 ```
@@ -42,6 +56,8 @@ pnpm dev
 Open [http://localhost:3000](http://localhost:3000).
 
 ## Scripts
+
+Run these from `frontend/`.
 
 - `pnpm dev`: start the development server
 - `pnpm build`: create a production build
